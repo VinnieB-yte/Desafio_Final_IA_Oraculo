@@ -539,7 +539,7 @@ async gerarRecomendacao(): Promise<void> {
 
   try {
     const resposta = await fetch(
-      'http://localhost:3000/api/oraculo/recomendar',
+      'https://desafio-final-ia-oraculo.onrender.com/api/oraculo/recomendar',
       {
         method: 'POST',
         headers: {
