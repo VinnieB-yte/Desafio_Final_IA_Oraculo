@@ -16,9 +16,16 @@ export class Personagem implements AfterViewInit {
   busca = signal('');
   categoriaSelecionada = signal('todos');
 
-  oracleGenero = signal('medieval');
-  oracleFoco = signal('balanced');
-  oracleLetalidade = signal('moderate');
+  oracleGenero = signal('');
+  oracleFoco = signal('');
+  oracleLetalidade = signal('');
+  // Controle de abertura e fechamento da janela do Oráculo
+  oracleModalAberto = signal(false);
+  // Critérios adicionais opcionais
+  oracleComplexidade = signal('');
+  oracleNumeroJogadores = signal('');
+  oracleDuracaoCampanha = signal('');
+  oracleDescricao = signal('');
 
   sistemas = [
 
@@ -413,65 +420,19 @@ export class Personagem implements AfterViewInit {
     console.log(`Iniciando ficha para ${sistema}`);
   }
 
-  oracleRecomendacao = computed(() => {
-  const g = this.oracleGenero();
-  const f = this.oracleFoco();
-  const l = this.oracleLetalidade();
+    oracleRecomendacao = signal('Aguardando consulta...');
 
-  if (g === 'medieval') {
-    if (l === 'high') {
-      return 'Shadow of the Demon Lord ou Old Dragon 2';
-    } else if (f === 'tactical') {
-      return 'Pathfinder 2e';
-    } else if (f === 'narrative') {
-      return 'O Um Anel';
-    } else {
-      return 'Tormenta20 ou D&D 5e';
-    }
-  }
+    oracleCarregando = signal(false);
+    oracleErro = signal('');
 
-  if (g === 'horror') {
-    if (f === 'tactical') {
-      return 'Delta Green ou Alien RPG';
-    } else if (l === 'high') {
-      return 'Kult: Divinity Lost ou Alien RPG';
-    } else {
-      return 'Call of Cthulhu ou Ordem Paranormal';
-    }
-  }
-
-  if (g === 'cyberpunk') {
-    if (f === 'tactical') {
-      return 'Cyberpunk RED ou Shadowrun';
-    } else if (l === 'high') {
-      return 'Mothership';
-    } else {
-      return 'Starfinder';
-    }
-  }
-
-  if (g === 'supernatural') {
-    if (f === 'narrative') {
-      return 'City of Mist';
-    } else if (f === 'tactical') {
-      return 'Lobisomem: O Apocalipse (W5)';
-    } else {
-      return 'Vampiro: A Máscara (V5)';
-    }
-  }
-
-  if (g === 'generic') {
-    if (f === 'narrative') {
-      return 'Fate Core ou PbtA';
-    } else if (f === 'tactical') {
-      return 'GURPS 4e ou Savage Worlds';
-    } else {
-      return '3D&T Victory ou Savage Worlds';
-    }
-  }
-
-      return 'D&D 5e';
-    });
+    oracleResultado = signal<{
+    recomendacao: string;
+    justificativa: string;
+    alternativas: {
+      nome: string;
+      motivo: string;
+    }[];
+  } | null>(null);
 
     @ViewChild('systemsCarousel')
     systemsCarousel!: ElementRef<HTMLDivElement>;
@@ -534,6 +495,100 @@ export class Personagem implements AfterViewInit {
       true
     );
   });
+}
+
+  private oracleConsultaId = 0;
+
+abrirOraculo(): void {
+  this.oracleModalAberto.set(true);
+}
+
+fecharOraculo(): void {
+  this.reiniciarOraculo();
+  this.oracleModalAberto.set(false);
+}
+
+reiniciarOraculo(): void {
+  this.oracleConsultaId++;
+
+  // Limpar resultado
+  this.oracleResultado.set(null);
+  this.oracleRecomendacao.set('');
+  this.oracleErro.set('');
+  this.oracleCarregando.set(false);
+
+  // Reiniciar preferências de mesa
+  this.oracleGenero.set('');
+  this.oracleFoco.set('');
+  this.oracleLetalidade.set('');
+
+  // Limpar detalhes adicionais
+  this.oracleComplexidade.set('');
+  this.oracleNumeroJogadores.set('');
+  this.oracleDuracaoCampanha.set('');
+  this.oracleDescricao.set('');
+}
+
+async gerarRecomendacao(): Promise<void> {
+  const consultaId = ++this.oracleConsultaId;
+
+  this.oracleCarregando.set(true);
+  this.oracleErro.set('');
+  this.oracleResultado.set(null);
+  this.oracleRecomendacao.set('');
+
+  try {
+    const resposta = await fetch(
+      'http://localhost:3000/api/oraculo/recomendar',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          genero: this.oracleGenero(),
+          foco: this.oracleFoco(),
+          letalidade: this.oracleLetalidade(),
+          complexidade: this.oracleComplexidade(),
+          numeroJogadores: this.oracleNumeroJogadores(),
+          duracaoCampanha: this.oracleDuracaoCampanha(),
+          descricao: this.oracleDescricao()
+        })
+      }
+    );
+
+    const dados = await resposta.json();
+
+    // Ignorar respostas de consultas reiniciadas
+    if (consultaId !== this.oracleConsultaId) {
+      return;
+    }
+
+    if (!resposta.ok) {
+      throw new Error(
+        dados.erro || 'Não foi possível gerar a recomendação.'
+      );
+    }
+
+    this.oracleResultado.set(dados);
+    this.oracleRecomendacao.set(dados.recomendacao);
+
+  } catch (erro) {
+    if (consultaId !== this.oracleConsultaId) {
+      return;
+    }
+
+    this.oracleErro.set(
+      erro instanceof Error
+        ? erro.message
+        : 'Erro ao consultar o Oráculo.'
+    );
+
+  } finally {
+    if (consultaId === this.oracleConsultaId) {
+      this.oracleCarregando.set(false);
+    }
+  }
 }
 
 }

@@ -46,3 +46,13 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Dependências
+node_modules/
+
+# Arquivos de configuração local
+.env
+.env.*
+
+# Arquivos do Windows
+desktop.ini

@@ -400,49 +400,10 @@
           </h2>
 
           <p class="mt-2 text-sm leading-relaxed text-zinc-400">
-            Responda algumas perguntas sobre sua próxima sessão e descubra
-            quais sistemas combinam com a proposta da sua mesa.
+            Descubra quais sistemas combinam com a proposta da sua mesa.
+            Consulte o Oráculo e receba recomendações personalizadas para sua aventura.
           </p>
 
-        </div>
-
-
-        <!-- Controles -->
-
-        <div class="grid w-full gap-3 sm:grid-cols-3 lg:w-auto">
-
-          <select
-            class="rounded-lg border border-zinc-700 bg-[#040B1B] px-3 py-2.5 text-sm text-zinc-300 outline-none focus:border-amber-500/50"
-            [value]="oracleGenero()"
-            (change)="oracleGenero.set($any($event.target).value)"
-            >
-
-            <option value="medieval">Fantasia Medieval</option>
-            <option value="horror">Horror</option>
-            <option value="cyberpunk">Ficção Científica & Cyberpunk</option>
-            <option value="supernatural">Sobrenatural Urbano</option>
-            <option value="generic">Genérico / Modular</option>
-
-          </select>
-
-          <select
-            class="rounded-lg border border-zinc-700 bg-[#040B1B] px-3 py-2.5 text-sm text-zinc-300 outline-none focus:border-amber-500/50"
-            [value]="oracleFoco()"
-            (change)="oracleFoco.set($any($event.target).value)"
-            >
-            <option value="balanced">Equilibrado / Completo</option>
-            <option value="tactical">Tático & Combate Rico</option>
-            <option value="narrative">Narrativo & Rápido</option>
-            </select>
-
-          <select
-            class="rounded-lg border border-zinc-700 bg-[#040B1B] px-3 py-2.5 text-sm text-zinc-300 outline-none focus:border-amber-500/50"
-            [value]="oracleLetalidade()"
-            (change)="oracleLetalidade.set($any($event.target).value)"
-            >
-            <option value="moderate">Heróico / Controlado</option>
-            <option value="high">Mortal / Punição Alta</option>
-            </select>
         </div>
 
       </div>
@@ -467,7 +428,8 @@
     <button
         type="button"
         class="flex items-center justify-center gap-1.5 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-bold text-[#07101F] shadow-[0_0_12px_rgba(245,158,11,0.25)] transition-all hover:bg-amber-400"
-  >
+        (click)="abrirOraculo()">
+
         <span>Consultar Oráculo</span>
 
         <span class="material-symbols-outlined text-sm">
@@ -482,6 +444,275 @@
 
   </section>
 
+<!-- Janela dedicada do Oráculo -->
+@if (oracleModalAberto()) {
+  <div class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4">
+
+    <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-amber-500/30 bg-[#071225] p-6 shadow-2xl">
+
+      <!-- Cabeçalho -->
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-amber-400">
+            Oráculo de Mesa
+          </h2>
+          <p class="mt-1 text-sm text-zinc-400">
+            Descubra quais sistemas combinam com sua próxima aventura.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          (click)="fecharOraculo()"
+          class="rounded-lg px-3 py-2 text-zinc-400 transition hover:bg-white/10 hover:text-white"
+          aria-label="Fechar Oráculo"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Conteúdo do formulário será inserido na próxima etapa -->
+
+      
+<div class="space-y-6">
+
+  <!-- Critérios principais -->
+  <section>
+    <h3 class="mb-4 text-lg font-semibold text-amber-400">
+      Preferências da sua mesa
+    </h3>
+
+    <div class="grid gap-4 md:grid-cols-2">
+
+      <!-- Ambientação -->
+      <div>
+        <label class="mb-2 block text-sm font-medium text-zinc-300">
+          Gênero e ambientação
+        </label>
+        <select
+          [ngModel]="oracleGenero()"
+          (ngModelChange)="oracleGenero.set($event)"
+          class="w-full rounded-lg border border-amber-500/20 bg-[#0D1A30] p-3 text-zinc-100"
+        >
+          <option value="">Sem preferência</option>
+          <option value="medieval">Fantasia Medieval</option>
+          <option value="horror">Horror e Investigação</option>
+          <option value="cyberpunk">Ficção Científica e Cyberpunk</option>
+          <option value="supernatural">Sobrenatural</option>
+          <option value="generic">Livre / Genérico</option>
+        </select>
+      </div>
+
+      <!-- Estilo de jogo -->
+      <div>
+        <label class="mb-2 block text-sm font-medium text-zinc-300">
+          Estilo de jogo
+        </label>
+        <select
+          [ngModel]="oracleFoco()"
+          (ngModelChange)="oracleFoco.set($event)"
+          class="w-full rounded-lg border border-amber-500/20 bg-[#0D1A30] p-3 text-zinc-100"
+        >
+          <option value="">Sem preferência</option>
+          <option value="balanced">Equilibrado</option>
+          <option value="tactical">Tático / Estratégico</option>
+          <option value="narrative">Narrativo</option>
+        </select>
+      </div>
+
+      <!-- Letalidade -->
+      <div>
+        <label class="mb-2 block text-sm font-medium text-zinc-300">
+          Nível de letalidade
+        </label>
+        <select
+          [ngModel]="oracleLetalidade()"
+          (ngModelChange)="oracleLetalidade.set($event)"
+          class="w-full rounded-lg border border-amber-500/20 bg-[#0D1A30] p-3 text-zinc-100"
+        >
+          <option value="">Sem preferência</option>
+          <option value="moderate">Moderado</option>
+          <option value="high">Alto</option>
+        </select>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Critérios adicionais -->
+  <section class="border-t border-white/10 pt-5">
+    <h3 class="mb-2 text-lg font-semibold text-amber-400">
+      Detalhes adicionais
+      <span class="text-xs font-normal text-zinc-500">(opcionais)</span>
+    </h3>
+
+    <p class="mb-4 text-sm text-zinc-400">
+      Refine sua recomendação preenchendo os campos que desejar.
+    </p>
+
+    <div class="grid gap-4 md:grid-cols-2">
+
+      <!-- Complexidade -->
+      <div>
+        <label class="mb-2 block text-sm font-medium text-zinc-300">
+          Complexidade das regras
+        </label>
+        <select
+          [ngModel]="oracleComplexidade()"
+          (ngModelChange)="oracleComplexidade.set($event)"
+          class="w-full rounded-lg border border-white/10 bg-[#0D1A30] p-3 text-zinc-100"
+        >
+          <option value="">Sem preferência</option>
+          <option value="simple">Simples</option>
+          <option value="intermediate">Intermediária</option>
+          <option value="complex">Complexa</option>
+        </select>
+      </div>
+
+      <!-- Número de jogadores -->
+      <div>
+        <label class="mb-2 block text-sm font-medium text-zinc-300">
+          Número de jogadores
+        </label>
+        <input
+          type="number"
+          min="1"
+          max="20"
+          [ngModel]="oracleNumeroJogadores()"
+          (ngModelChange)="oracleNumeroJogadores.set($event)"
+          placeholder="Ex.: 4"
+          class="w-full rounded-lg border border-white/10 bg-[#0D1A30] p-3 text-zinc-100"
+        />
+      </div>
+
+      <!-- Duração -->
+      <div class="md:col-span-2">
+        <label class="mb-2 block text-sm font-medium text-zinc-300">
+          Duração pretendida da campanha
+        </label>
+        <select
+          [ngModel]="oracleDuracaoCampanha()"
+          (ngModelChange)="oracleDuracaoCampanha.set($event)"
+          class="w-full rounded-lg border border-white/10 bg-[#0D1A30] p-3 text-zinc-100"
+        >
+          <option value="">Sem preferência</option>
+          <option value="short">Curta (uma ou poucas sessões)</option>
+          <option value="medium">Média (algumas sessões)</option>
+          <option value="long">Longa (campanha extensa)</option>
+        </select>
+      </div>
+
+      <!-- Descrição livre -->
+      <div class="md:col-span-2">
+        <label class="mb-2 block text-sm font-medium text-zinc-300">
+          Descreva sua ideia de aventura
+        </label>
+        <textarea
+          rows="4"
+          [ngModel]="oracleDescricao()"
+          (ngModelChange)="oracleDescricao.set($event)"
+          placeholder="Conte um pouco sobre a história, o cenário ou a experiência que deseja proporcionar..."
+          class="w-full resize-y rounded-lg border border-white/10 bg-[#0D1A30] p-3 text-zinc-100 placeholder:text-zinc-500"
+        ></textarea>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+
+    <!-- Rodapé -->
+    <div class="mt-6 flex justify-end gap-3">
+
+    <button
+    type="button"
+    (click)="fecharOraculo()"
+    class="rounded-lg border border-white/20 px-5 py-2 text-sm text-zinc-300 transition hover:bg-white/10"
+    >
+    Fechar
+    </button>
+
+    <button
+    type="button"
+    (click)="reiniciarOraculo()"
+    class="flex items-center gap-2 rounded-lg border border-amber-500/30 px-3 py-2 text-sm text-amber-400 transition hover:bg-amber-500/10"
+    >
+      <span>↻</span>
+      Reiniciar
+    </button>
+
+    <button
+    type="button"
+    (click)="gerarRecomendacao()"
+    [disabled]="oracleCarregando()"
+    class="rounded-lg bg-amber-500 px-5 py-2 text-sm font-semibold text-[#071225] transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+>
+    @if (oracleCarregando()) {
+        Consultando Oráculo...
+    } @else {
+        ✦ Gerar recomendação
+    }
+    </button>
+
+    </div>
+
+    <!-- RESULTADO DO ORÁCULO -->
+@if (oracleCarregando()) {
+  <div class="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/5 p-5 text-amber-400">
+    ✦ O Oráculo está analisando as preferências da sua mesa...
+  </div>
+}
+
+@if (oracleErro()) {
+  <div class="mt-6 rounded-xl border border-red-500/30 bg-red-500/5 p-5 text-red-400">
+    {{ oracleErro() }}
+  </div>
+}
+
+@if (oracleResultado(); as resultado) {
+  <div class="mt-6 space-y-5 rounded-xl border border-amber-500/30 bg-[#071225] p-5">
+
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-amber-400">
+        ✦ Recomendação do Oráculo
+      </p>
+
+      <h3 class="mt-2 text-2xl font-bold text-amber-400">
+        {{ resultado.recomendacao }}
+      </h3>
+
+      <p class="mt-3 text-sm leading-relaxed text-zinc-300">
+        {{ resultado.justificativa }}
+      </p>
+    </div>
+
+    @if (resultado.alternativas?.length) {
+      <div class="space-y-3">
+        <h4 class="text-sm font-semibold text-zinc-100">
+          Outras opções para sua mesa
+        </h4>
+
+        @for (alternativa of resultado.alternativas; track $index) {
+          <div class="rounded-lg border border-zinc-700 bg-zinc-900/50 p-4">
+            <p class="font-semibold text-amber-400">
+              {{ alternativa.nome }}
+            </p>
+
+            <p class="mt-1 text-sm text-zinc-400">
+              {{ alternativa.motivo }}
+            </p>
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+}
+
+    </div>
+  </div>
+}
 
 </main>
 
