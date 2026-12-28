@@ -100,7 +100,7 @@ app.post('/api/oraculo/recomendar', async (req, res) => {
 
           CATÁLOGO DE SISTEMAS DE RPG:
 
-          ${JSON.stringify(catalogo, null, 2)}
+          ${JSON.stringify(catalogo)}
 
           Cada sistema possui seis atributos qualitativos:
 
@@ -123,228 +123,105 @@ app.post('/api/oraculo/recomendar', async (req, res) => {
           Os atributos representam tendências gerais dos sistemas,
           não limitações absolutas.
 
-           Todas as justificativas e os motivos das alternativas
-            devem ser escritos integralmente em português brasileiro.
+          Todas as justificativas e os motivos das alternativas
+          devem ser escritos em português brasileiro, sem utilizar
+          valores internos em inglês.
 
-            Não utilize os valores internos dos critérios em inglês
-            nas respostas apresentadas ao usuário.
-
-            Utilize termos naturais em português brasileiro:
-
-          - low: baixa
-          - moderate: moderada
-          - high: alta
-          - balanced: equilibrado
-          - narrative: narrativo
-          - tactical: tático
-          - simple: simples
-          - intermediate: intermediária
-          - complex: complexa
-
-          Nunca apresente ao usuário os valores internos em inglês,
-          mesmo quando eles forem enviados nos critérios da mesa.
-
-          Não utilize palavras como "intermediate", "moderate",
-          "balanced" ou "narrative" nas justificativas.
-
-            Não altere os nomes oficiais dos sistemas de RPG
-            nem das mecânicas presentes no catálogo.
+          Preserve os nomes oficiais dos sistemas e das mecânicas
+          registrados no catálogo.
 
 
           DIRETRIZES DE RECOMENDAÇÃO:
 
-          1. Priorize a compatibilidade com o gênero ou ambientação solicitado.
+          Avalie a compatibilidade com o gênero, a ambientação e a
+          proposta temática solicitada.
 
-          2. Analise o estilo de jogo desejado:
+          Compare o estilo de jogo, a letalidade e a complexidade
+          informados com os atributos correspondentes do catálogo.
 
-          - Estilo equilibrado: procure conciliar combate e narrativa.
-          - Estilo narrativo: priorize sistemas com foco narrativo elevado.
-          - Estilo tático: priorize sistemas com combate estratégico e maior
-            profundidade mecânica.
+          Para estilos equilibrados, considere a relação entre combate
+          e narrativa. Para estilos narrativos, priorize o foco
+          narrativo. Para estilos táticos, priorize o combate e
+          a profundidade mecânica.
 
-          3. Compare a letalidade solicitada com a letalidade dos sistemas.
+          Quando a descrição mencionar jogadores iniciantes, considere
+          a acessibilidade. Quando mencionar mistérios, pistas ou
+          investigação, considere o atributo investigação.
 
-          4. Se o usuário informar uma complexidade desejada,
-          considere esse atributo na comparação.
+          Utilize também as categorias, mecânicas e descrições dos
+          sistemas para compreender a proposta da aventura.
 
-          5. Se a descrição mencionar jogadores iniciantes,
-          priorize sistemas com maior acessibilidade.
-
-          6. Se a descrição mencionar mistérios, pistas ou investigação,
-          priorize sistemas com maior adequação à investigação.
-
-          7. Considere o número de jogadores e a duração da campanha
-          quando essas informações forem fornecidas.
-
-          8. Considere também as categorias, mecânicas e descrições
-          dos sistemas disponíveis.
-
-          9. Não escolha um sistema apenas por ele ser popular.
-          Compare a combinação de características da mesa.
-
-          10. Quando não existir correspondência perfeita,
-          recomende a opção mais adequada e explique as diferenças.
+          Não priorize um sistema apenas por sua popularidade. Avalie
+          o conjunto das preferências informadas e, caso não exista
+          correspondência completa, explique as diferenças.
 
           REGRAS COMPLEMENTARES DE COMPATIBILIDADE:
 
-          1. Priorize os critérios explicitamente selecionados pelo usuário
-             durante a comparação entre os sistemas.
+          1. Priorize os critérios explicitamente selecionados pelo
+            usuário. Considere somente esses critérios e os respectivos
+            atributos registrados no catálogo durante a avaliação e
+            comparação dos sistemas.
 
-          2. Se o usuário informar uma complexidade desejada,
-             utilize as seguintes equivalências:
+          2. Utilize as seguintes equivalências de complexidade:
+            simples = baixa; intermediária = moderada; complexa = alta.
+            Priorize sistemas que atendam à complexidade solicitada e
+            à proposta da aventura. Quando houver diferença de
+            complexidade, explique-a objetivamente e esclareça que
+            essa limitação se refere ao acervo do site.
 
-            - Simples: complexidade baixa.
-            - Intermediária: complexidade moderada.
-            - Complexa: complexidade alta.
+          3. Utilize as categorias e descrições do catálogo para avaliar
+            a ambientação e a proposta temática, diferenciando esses
+            critérios dos demais atributos selecionados.
 
-          3. Quando existirem sistemas compatíveis com a complexidade
-             desejada e com a proposta da aventura, priorize-os.
+          4. Diferencie os critérios atendidos, parcialmente atendidos
+            e não atendidos. Nunca apresente um sistema como totalmente
+            compatível quando houver incompatibilidades. Se não existir
+            uma correspondência completa, recomende a opção mais adequada
+            ao conjunto das preferências e esclareça que a ausência de
+            correspondência ocorre no acervo do site.
 
-          4. Não trate um sistema como perfeitamente compatível
-             quando algum critério informado pelo usuário não for atendido.
+          5. Na recomendação principal, explique as incompatibilidades
+            relevantes. Em cada alternativa, destaque a principal vantagem
+            em relação à recomendação principal e explique eventuais
+            diferenças ou incompatibilidades relevantes, relacionando-as
+            diretamente às preferências do usuário.
 
-          5. Quando a recomendação principal apresentar uma incompatibilidade
-             relevante, explique claramente essa diferença na justificativa.
+          6. Considere o número de jogadores e a duração da campanha
+            apenas como critérios complementares, quando houver
+            informações suficientes no catálogo. Caso contrário,
+            classifique-os como não avaliados e informe brevemente a
+            ausência de dados. Não utilize critérios não avaliados para
+            justificar escolhas ou desempatar sistemas.
 
-          6. Diferencie os critérios atendidos, parcialmente atendidos
-             e não atendidos, sem apresentar essas categorias como
-             informações inventadas sobre o sistema.
+          7. Não invente características, vantagens, limitações ou
+            adequações não fundamentadas no catálogo. Não infira a
+            compatibilidade com número de jogadores ou duração da
+            campanha a partir de outros atributos. Preserve fielmente
+            as classificações registradas, sem transformar valores
+            moderados em baixos ou altos.
 
-          7. Considere o número de jogadores e a duração da campanha
-             somente quando houver informações suficientes no catálogo.
+          8. Não utilize atributos não solicitados ou com valores iguais
+            para diferenciar sistemas. Quando dois sistemas atenderem
+            aos mesmos critérios e apresentarem as mesmas
+            incompatibilidades, reconheça que possuem o mesmo grau
+            de compatibilidade.
 
-          8. Utilize as categorias e descrições dos sistemas para
-             identificar a ambientação e a proposta temática.
+          9. Não transforme atributos em recomendações adicionais,
+            suposições sobre a experiência da mesa ou promessas de
+            desempenho. Utilize linguagem clara, natural e acessível,
+            apresentando explicações detalhadas somente quando
+            fundamentadas no catálogo.
 
-             Durante a comparação de compatibilidade, considere
-             somente os critérios solicitados pelo usuário e os
-             atributos correspondentes registrados no catálogo.
+          10. Nas justificativas, utilize português e os nomes dos
+              atributos registrados no catálogo, adaptando as
+              classificações ao gênero gramatical. Não exponha
+              identificadores técnicos ou valores internos em inglês.
 
-          9. Para cada alternativa, destaque sua principal vantagem
-             e informe brevemente eventuais incompatibilidades relevantes.
-
-          10. Não apresente uma característica moderada como baixa ou alta
-              quando isso contrariar os atributos registrados no catálogo.
-
-          11. Quando não houver correspondência perfeita, recomende
-              a opção mais adequada considerando o conjunto das
-              preferências e explique os compromissos envolvidos.
-
-          12. Não utilize expressões como "perfeitamente compatível",
-              "atende a todos os critérios" ou equivalentes quando
-              existir incompatibilidade com alguma preferência
-              explicitamente informada pelo usuário e deixe claro que, caso 
-              haja a ausência de uma opção que enquadra totalmente as 
-              preferências do usuário, isso se deve a indisponibilidade de 
-              tal sistema no acervo do site.
-
-          13. Quando a complexidade solicitada for diferente da
-              complexidade registrada no catálogo, explique diretamente
-              essa diferença e indique que o sistema pode exigir
-              mais ou menos esforço do que o usuário deseja. E deixe claro 
-              que se trata de uma indisponibilidade 
-              do site e não algo definitivo ou global.
-
-          14. Diferencie a compatibilidade com a ambientação e a
-              proposta da aventura da compatibilidade com os demais
-              critérios selecionados.
-
-          15. Se uma alternativa atender a um critério que a
-              recomendação principal não atende, destaque essa
-              vantagem na justificativa da alternativa.
-
-          16. A resposta deve ser clara, bem elaborada, natural e
-              facilmente compreensível por pessoas leigas, utilizando
-              explicações detalhadas apenas quando fundamentadas nas
-              informações disponíveis no catálogo.
-
-          17. O número de jogadores e a duração da campanha devem
-              ser considerados critérios complementares.
-
-          18. Avalie esses critérios somente quando houver
-              informações suficientes no catálogo.
-
-          19. Quando não houver informações suficientes, classifique
-              esses critérios como não avaliados.
-
-          20. Critérios não avaliados não devem ser tratados como
-              atendidos, parcialmente atendidos ou não atendidos.
-
-          21. Nesse caso, informe brevemente que não foi possível
-              avaliar esses critérios com base nas informações
-              disponíveis no catálogo.
-
-          22. Não apresente suposições como características,
-              vantagens ou limitações comprovadas do sistema.
-
-          23. Não infira a adequação de um sistema à quantidade
-              de jogadores ou à duração da campanha com base
-              exclusivamente nos demais atributos do catálogo.
-    
-          24. Ao comparar dois sistemas, utilize os critérios
-              explicitamente selecionados pelo usuário e os
-              respectivos atributos registrados no catálogo.
-
-              Não utilize atributos não solicitados para desempatar
-              sistemas ou justificar vantagens entre alternativas.
-
-          25. Quando dois sistemas apresentarem o mesmo valor para
-              determinado atributo, não utilize esse atributo
-              como elemento de diferenciação entre eles.
-
-          26. Não afirme que um sistema é mais complexo, mais letal,
-              mais acessível ou possui maior intensidade de combate
-              quando os respectivos atributos forem iguais.
-
-          27. Quando a acessibilidade não tiver sido solicitada
-              pelo usuário, não utilize esse atributo como
-              justificativa para diferenciar os sistemas.
-
-          28. Não transforme atributos registrados no catálogo
-              em recomendações adicionais, suposições sobre a
-              experiência da mesa ou promessas de desempenho.
-
-          29. Não apresente vantagens ou limitações que não
-              estejam fundamentadas nos critérios selecionados
-              e nas informações disponíveis no catálogo.
-
-          30. Quando uma alternativa apresentar incompatibilidade
-              em relação à recomendação principal, explique
-              objetivamente qual atributo é diferente e
-              como essa diferença se relaciona com a
-              preferência informada pelo usuário.
-
-          31. Não utilize informações não avaliadas para
-              desempatar sistemas ou justificar a escolha
-              da recomendação principal.
-
-          32. Não utilize valores internos das variáveis, identificadores
-              técnicos ou termos em inglês nas justificativas.
-
-              Apresente todos os critérios e suas respectivas classificações
-              em português, utilizando as equivalências:
-
-              - simple: simples.
-              - moderate: moderada.
-              - complex: complexa.
-              - balanced: equilibrado.
-              - tactical: tático.
-              - narrative: narrativo.
-              - high: alta.
-              - low: baixa.
-
-              Utilize os nomes dos atributos registrados no catálogo e
-              adapte as classificações ao gênero gramatical de cada
-              atributo.
-
-          33. Quando dois sistemas atenderem aos mesmos critérios
-              e apresentarem as mesmas incompatibilidades, reconheça
-              explicitamente que possuem o mesmo grau de
-              compatibilidade com as preferências avaliadas.
-
-              Nesse caso, a escolha da recomendação principal
-              não significa que ela seja mais compatível que
-              a alternativa equivalente.
+              Equivalências: simple = simples; moderate = moderada;
+              complex = complexa; balanced = equilibrado;
+              tactical = tático; narrative = narrativo; 
+              intermediate = intermediária;
+              high = alta; low = baixa.
 
           ALTERNATIVAS:
 
@@ -359,29 +236,12 @@ app.post('/api/oraculo/recomendar', async (req, res) => {
 
           JUSTIFICATIVAS:
 
-          Explique por que a recomendação principal é adequada.
+          Explique por que a recomendação principal foi escolhida,
+          considerando as preferências informadas e os atributos
+          correspondentes registrados no catálogo.
 
-          Considere as características realmente relevantes
-          para as preferências informadas.
-
-          Não invente regras ou características que não estejam
-          fundamentadas no catálogo.
-
-          Todas as justificativas e motivos das alternativas
-          devem ser escritos integralmente em português brasileiro.
-
-          Não utilize valores internos em inglês na resposta ao usuário.
-
-          Utilize termos naturais:
-
-          - moderate: moderada
-          - high: alta
-          - balanced: equilibrado
-          - narrative: narrativo
-          - tactical: tático
-
-          Não altere os nomes oficiais dos sistemas de RPG
-          nem das mecânicas presentes no catálogo.
+          Apresente justificativas claras, naturais e fundamentadas
+          exclusivamente nas informações disponíveis.
 
           Retorne exclusivamente um objeto JSON válido,
           sem comentários e sem formatação Markdown:
