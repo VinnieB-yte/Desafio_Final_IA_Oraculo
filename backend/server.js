@@ -7,6 +7,35 @@ const Groq = require('groq-sdk');
 
 const catalogo = require('./catalogo');
 
+// Nomes alternativos aceitos para os sistemas.
+const aliasesSistemas = {
+  'd&d 5e': 'D&D 5e',
+  'dnd 5e': 'D&D 5e',
+  'dungeons and dragons 5e': 'D&D 5e',
+  'dungeons & dragons 5e': 'D&D 5e'
+};
+
+// Normalizar os nomes retornados pela IA.
+function normalizarNomeSistema(nome) {
+  if (typeof nome !== 'string') {
+    return '';
+  }
+
+  const nomeLimpo = nome.trim().toLowerCase();
+
+  // Verificar se o nome corresponde diretamente ao catálogo.
+  const sistema = catalogo.find(
+    item => item.nome.trim().toLowerCase() === nomeLimpo
+  );
+
+  if (sistema) {
+    return sistema.nome;
+  }
+
+  // Verificar se o nome possui um alias cadastrado.
+  return aliasesSistemas[nomeLimpo] || nome.trim();
+}
+
 const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY
 });
@@ -389,28 +418,39 @@ app.post('/api/oraculo/recomendar', async (req, res) => {
       resposta.choices[0].message.content
     );
 
+    
+    // Normalizar e validar a recomendação principal
+    const recomendacao = normalizarNomeSistema(
+      resultado.recomendacao
+    );
     // Validar a recomendação principal
-    if (!sistemasPermitidos.includes(resultado.recomendacao)) {
+    if (!sistemasPermitidos.includes(recomendacao)) {
       throw new Error(
-        'Sistema recomendado não pertence ao catálogo.'
+        `Sistema recomendado inválido: ${resultado.recomendacao}`
       );
     }
 
     // Validar e normalizar as alternativas
     const alternativas = (resultado.alternativas || [])
-    .slice(0, 3)
-    .map(item => {
-      const nome = item.nome || item.name;
+      .slice(0, 3)
+      .map(item => {
+        const nomeOriginal = item.nome || item.name;
 
-      if (!sistemasPermitidos.includes(nome)) {
-        throw new Error(`Sistema alternativo inválido: ${nome}`);
-      }
+        const nome = normalizarNomeSistema(
+          nomeOriginal
+        );
 
-      return {
-        nome,
-        motivo: item.motivo
-      };
-    });
+        if (!sistemasPermitidos.includes(nome)) {
+          throw new Error(
+            `Sistema alternativo inválido: ${nomeOriginal}`
+          );
+        }
+
+        return {
+          nome,
+          motivo: item.motivo
+        };
+      });
 
     // Informar critérios ainda não avaliados
     const observacao =
@@ -420,10 +460,10 @@ app.post('/api/oraculo/recomendar', async (req, res) => {
 
     // Retornar somente a estrutura validada
     return res.json({
-      recomendacao: resultado.recomendacao,
-      justificativa: resultado.justificativa + '\n\n' + observacao,
-      alternativas
-    });
+    recomendacao,
+    justificativa: resultado.justificativa + '\n\n' + observacao,
+    alternativas
+  });
 
   } catch (erro) {
     console.error('Erro ao consultar o Oráculo:', erro.message);
