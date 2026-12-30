@@ -12,7 +12,8 @@ const aliasesSistemas = {
   'd&d 5e': 'D&D 5e',
   'dnd 5e': 'D&D 5e',
   'dungeons and dragons 5e': 'D&D 5e',
-  'dungeons & dragons 5e': 'D&D 5e'
+  'dungeons & dragons 5e': 'D&D 5e',
+  'powered by the apocalypse': 'Powered by the Apocalypse (PbtA)'
 };
 
 // Normalizar os nomes retornados pela IA.
